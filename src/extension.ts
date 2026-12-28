@@ -32,7 +32,9 @@ export function activate(context: vscode.ExtensionContext): void {
       store: (key, value) => context.secrets.store(key, value),
       delete: (key) => context.secrets.delete(key),
     },
-    () => vscode.workspace.getConfiguration("teamconfigsync").get<string>("gumroadProductId", "")
+    () => vscode.workspace.getConfiguration("teamconfigsync").get<string>("gumroadProductId", ""),
+    fetch,
+    () => vscode.workspace.getConfiguration("teamconfigsync").get<string>("allAccessProductId", "")
   );
 
   const statusBar = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);

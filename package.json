@@ -16,11 +16,24 @@
   "engines": {
     "vscode": "^1.85.0"
   },
-  "categories": ["Other"],
-  "keywords": ["settings", "sync", "team", "workspace", "jsonc", "config", "share"],
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "settings",
+    "sync",
+    "team",
+    "workspace",
+    "jsonc",
+    "config",
+    "share"
+  ],
   "activationEvents": [],
   "main": "./dist/extension.js",
-  "galleryBanner": { "color": "#1E2433", "theme": "dark" },
+  "galleryBanner": {
+    "color": "#1E2433",
+    "theme": "dark"
+  },
   "scripts": {
     "vscode:prepublish": "npm run bundle",
     "compile": "tsc -p ./",
@@ -32,14 +45,38 @@
   },
   "contributes": {
     "commands": [
-      { "command": "teamconfigsync.exportCurrentSettings", "title": "TeamConfigSync: Export My Settings (JSON)" },
-      { "command": "teamconfigsync.saveToWorkspace", "title": "TeamConfigSync: Save Settings to Workspace (Pro)" },
-      { "command": "teamconfigsync.compareWithFile", "title": "TeamConfigSync: Compare With Team File (Pro)" },
-      { "command": "teamconfigsync.importFromFile", "title": "TeamConfigSync: Import Team File (Pro)" },
-      { "command": "teamconfigsync.openPurchasePage", "title": "TeamConfigSync: Buy Pro License" },
-      { "command": "teamconfigsync.activateLicense", "title": "TeamConfigSync: Activate License Key" },
-      { "command": "teamconfigsync.deactivateLicense", "title": "TeamConfigSync: Deactivate License Key" },
-      { "command": "teamconfigsync.showLicenseStatus", "title": "TeamConfigSync: Show License Status" }
+      {
+        "command": "teamconfigsync.exportCurrentSettings",
+        "title": "TeamConfigSync: Export My Settings (JSON)"
+      },
+      {
+        "command": "teamconfigsync.saveToWorkspace",
+        "title": "TeamConfigSync: Save Settings to Workspace (Pro)"
+      },
+      {
+        "command": "teamconfigsync.compareWithFile",
+        "title": "TeamConfigSync: Compare With Team File (Pro)"
+      },
+      {
+        "command": "teamconfigsync.importFromFile",
+        "title": "TeamConfigSync: Import Team File (Pro)"
+      },
+      {
+        "command": "teamconfigsync.openPurchasePage",
+        "title": "TeamConfigSync: Buy Pro License"
+      },
+      {
+        "command": "teamconfigsync.activateLicense",
+        "title": "TeamConfigSync: Activate License Key"
+      },
+      {
+        "command": "teamconfigsync.deactivateLicense",
+        "title": "TeamConfigSync: Deactivate License Key"
+      },
+      {
+        "command": "teamconfigsync.showLicenseStatus",
+        "title": "TeamConfigSync: Show License Status"
+      }
     ],
     "configuration": {
       "title": "TeamConfigSync",
@@ -53,6 +90,11 @@
           "type": "string",
           "default": "BSyy5Hudn9zQMwMv2Hgp-w==",
           "description": "Gumroad product_id from the License key block on the product Content tab."
+        },
+        "teamconfigsync.allAccessProductId": {
+          "type": "string",
+          "default": "",
+          "description": "Gumroad product_id of the Tabulane All-Access subscription product. Keys from that product also activate Pro."
         }
       }
     }
