@@ -1,0 +1,68 @@
+{
+  "name": "teamconfigsync",
+  "displayName": "TeamConfigSync - Share & Compare VS Code Settings",
+  "description": "Export, compare and merge VS Code user settings with your team locally. Pro unlocks workspace sharing, drift comparison and merging.",
+  "version": "1.0.0",
+  "publisher": "tabulane",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tabulane/teamconfigsync.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tabulane/teamconfigsync/issues"
+  },
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["settings", "sync", "team", "workspace", "jsonc", "config", "share"],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "galleryBanner": { "color": "#1E2433", "theme": "dark" },
+  "scripts": {
+    "vscode:prepublish": "npm run bundle",
+    "compile": "tsc -p ./",
+    "bundle": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node18",
+    "watch": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node18 --watch --sourcemap",
+    "test": "npm run compile && node --test out/test/*.test.js",
+    "package": "vsce package --allow-missing-repository",
+    "publish:marketplace": "vsce publish --oidc --allow-missing-repository"
+  },
+  "contributes": {
+    "commands": [
+      { "command": "teamconfigsync.exportCurrentSettings", "title": "TeamConfigSync: Export My Settings (JSON)" },
+      { "command": "teamconfigsync.saveToWorkspace", "title": "TeamConfigSync: Save Settings to Workspace (Pro)" },
+      { "command": "teamconfigsync.compareWithFile", "title": "TeamConfigSync: Compare With Team File (Pro)" },
+      { "command": "teamconfigsync.importFromFile", "title": "TeamConfigSync: Import Team File (Pro)" },
+      { "command": "teamconfigsync.openPurchasePage", "title": "TeamConfigSync: Buy Pro License" },
+      { "command": "teamconfigsync.activateLicense", "title": "TeamConfigSync: Activate License Key" },
+      { "command": "teamconfigsync.deactivateLicense", "title": "TeamConfigSync: Deactivate License Key" },
+      { "command": "teamconfigsync.showLicenseStatus", "title": "TeamConfigSync: Show License Status" }
+    ],
+    "configuration": {
+      "title": "TeamConfigSync",
+      "properties": {
+        "teamconfigsync.purchaseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "URL of the Gumroad product page. Set this before publishing."
+        },
+        "teamconfigsync.gumroadProductId": {
+          "type": "string",
+          "default": "",
+          "description": "Gumroad product_id from the License key block on the product Content tab."
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^4.1.0",
+    "esbuild": "^0.28.0",
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {}
+}
