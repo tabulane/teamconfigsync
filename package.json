@@ -46,12 +46,12 @@
       "properties": {
         "teamconfigsync.purchaseUrl": {
           "type": "string",
-          "default": "",
+          "default": "https://tabulane.gumroad.com/l/teamconfigsync-pro",
           "description": "URL of the Gumroad product page. Set this before publishing."
         },
         "teamconfigsync.gumroadProductId": {
           "type": "string",
-          "default": "",
+          "default": "BSyy5Hudn9zQMwMv2Hgp-w==",
           "description": "Gumroad product_id from the License key block on the product Content tab."
         }
       }
