@@ -2,7 +2,7 @@
   "name": "teamconfigsync",
   "displayName": "TeamConfigSync - Share & Compare VS Code Settings",
   "description": "Export, compare and merge VS Code user settings with your team locally. Pro unlocks workspace sharing, drift comparison and merging.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "tabulane",
   "license": "MIT",
   "repository": {
@@ -93,7 +93,7 @@
         },
         "teamconfigsync.allAccessProductId": {
           "type": "string",
-          "default": "",
+          "default": "GAvZUdcqLS-XBgHiMd9l8A==",
           "description": "Gumroad product_id of the Tabulane All-Access subscription product. Keys from that product also activate Pro."
         }
       }
